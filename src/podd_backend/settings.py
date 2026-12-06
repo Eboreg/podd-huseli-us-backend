@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "spodcat.contrib.admin",
     "podd_backend",
     "drf_spectacular",
+    "django_ox",
 ]
 
 MIDDLEWARE = [
@@ -253,12 +254,33 @@ DEBUG_TOOLBAR_PANELS = [
 MARTOR_ENABLE_LABEL = True
 
 
+# Cache
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.memcached.PyMemcacheCache",
+        "LOCATION": "127.0.0.1:11211",
+    },
+}
+
+
+# Task management
+TASKS = {
+    "default": {
+        "BACKEND": "django_ox.backend.OxBackend",
+    }
+}
+
+
 SPODCAT: SpodcatSettingsDict = {
     "BACKEND_HOST": os.environ.get("BACKEND_HOST"),
-    "CACHE_RSS_XML": ("memory", "file"),
+    # "CACHE_RSS_XML": ("memory", "file"),
     "FILEFIELDS": {
         "FONTFACE_FILE": {"STORAGE": "local"},
         "RSS_XML": {"STORAGE": "local"},
     },
     "FRONTEND_ROOT_URL": os.environ.get("FRONTEND_ROOT_URL"),
+    "RSS_CACHE": {
+        "BACKENDS": ["spodcat.rss.cache.PodcastRssDjangoCache"],
+        "DJANGO_CACHE_TIMEOUT": None,
+    },
 }

@@ -1,0 +1,23 @@
+# Partially copied from: https://oxpull.com/django-ox/production/#running-under-systemd
+# Change paths to your liking, and "postgresql.service" to whatever DB you run
+# /etc/systemd/system/ox-worker.service
+[Unit]
+Description=Spodcat django-ox task worker
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=exec
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/podd-huseli-us-backend/src/podd_backend
+Environment=DJANGO_SETTINGS_MODULE=settings
+ExecStart=/home/pi/podd-huseli-us-backend/.venv/bin/python manage.py ox_worker
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+KillMode=mixed
+TimeoutStopSec=300
+
+[Install]
+WantedBy=multi-user.target
