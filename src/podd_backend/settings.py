@@ -267,13 +267,15 @@ CACHES = {
 TASKS = {
     "default": {
         "BACKEND": "django_ox.backend.OxBackend",
-    }
+        "OPTIONS": {
+            "SCHEDULE_SOURCE": "django_ox.stored.DatabaseScheduleSource",
+        },
+    },
 }
 
 
 SPODCAT: SpodcatSettingsDict = {
     "BACKEND_HOST": os.environ.get("BACKEND_HOST"),
-    # "CACHE_RSS_XML": ("memory", "file"),
     "FILEFIELDS": {
         "FONTFACE_FILE": {"STORAGE": "local"},
         "RSS_XML": {"STORAGE": "local"},

@@ -11,7 +11,7 @@ license = {text = "GPL-3.0-or-later"}
 name = "podd-backend"
 readme = "README.md"
 requires-python = ">=3.12,<4.0"
-version = "1.0.0a1"
+version = "1.0.0a2"
 dependencies = [
     "azure-identity",
     "azure-monitor-query",
