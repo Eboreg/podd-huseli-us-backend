@@ -34,8 +34,6 @@ def get_audio_request_logs(
     no_bots: bool = False,
     podcasts: list[str] | None = None,
 ):
-    import ipdb
-    ipdb.set_trace()
     args = []
     if environment:
         args += ["--environment", environment]
