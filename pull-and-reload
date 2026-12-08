@@ -8,3 +8,4 @@ uv sync
 m migrate
 m collectstatic --noinput --clear
 touch uwsgi.ini
+sudo systemctl restart ox-worker.service

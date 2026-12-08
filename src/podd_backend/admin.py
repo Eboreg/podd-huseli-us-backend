@@ -11,7 +11,7 @@ from podd_backend.models import User
 
 
 @admin.register(User)
-class UserAdmin(SpodcatRSSCacheModelAdmin[User], DjangoUserAdmin): # type: ignore
+class UserAdmin(SpodcatRSSCacheModelAdmin[User], DjangoUserAdmin):  # type: ignore
     fieldsets = (
         (None, {"fields": ("username", "password")}),
         (_("Personal info"), {"fields": ("first_name", "last_name", "email", "language")}),

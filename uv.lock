@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12, <4.0"
 
 [options]
@@ -1660,7 +1660,7 @@ wheels = [
 
 [[package]]
 name = "podd-backend"
-version = "1.0.0a3"
+version = "1.0.0a4"
 source = { editable = "." }
 dependencies = [
     { name = "azure-identity" },
