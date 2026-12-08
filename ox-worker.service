@@ -8,7 +8,7 @@ Wants=postgresql.service
 
 [Service]
 Environment=DJANGO_SETTINGS_MODULE=settings
-ExecStart=/home/pi/podd-huseli-us-backend/.venv/bin/python manage.py ox_worker
+ExecStart=/home/pi/spodcat/backend/.venv/bin/python manage.py ox_worker
 Group=pi
 KillMode=mixed
 KillSignal=SIGTERM
@@ -17,7 +17,7 @@ RestartSec=5
 TimeoutStopSec=300
 Type=exec
 User=pi
-WorkingDirectory=/home/pi/podd-huseli-us-backend/src/podd_backend
+WorkingDirectory=/home/pi/spodcat/backend/src/podd_backend
 
 [Install]
 WantedBy=multi-user.target
